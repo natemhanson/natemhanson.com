@@ -1,69 +1,19 @@
 :root {
-  --background: #fbfbf6;
-  --grid: rgba(36, 80, 200, 0.07);
-  --foreground: #23262d;
-  --muted: #50545c;
-  --muted-ink: #3a3e46;
-  --accent: #2450c8;
-  --accent-on: #ffffff;
-  --highlight: #ffe45c;
-  --card: #ffffff;
-  --card-soft: rgba(255, 255, 255, 0.7);
-  --line: #23262d;
-  --line-shadow: #23262d;
-  --border: #dde1ea;
-  --border-strong: #b8becb;
-  --clip: #6b7079;
-  --link: #23262d;
-  --shadow: rgba(35, 38, 45, 0.14);
-  --danger: #9b2c2c;
-  --success: #b7791f;
+  --paper: #fafafa;
+  --ink: #141414;
+  --quiet: #6a6a6a;
+  --faint: #c9c9c9;
+  --accent: #2b4dff;
+  --error: #a33b00;
 }
 
-/* Dark notebook: light ink on a dark page. Translucent yellow turns olive on
-   dark, so the highlighter switches to a soft blue that keeps text readable. */
 html[data-theme="dark"] {
-  --background: #14171d;
-  --grid: rgba(127, 163, 255, 0.07);
-  --foreground: #e8ebf0;
-  --muted: #a3aab6;
-  --muted-ink: #c9cfd8;
-  --accent: #7fa3ff;
-  --accent-on: #14171d;
-  --highlight: rgba(127, 163, 255, 0.3);
-  --card: #1c2028;
-  --card-soft: rgba(28, 32, 40, 0.7);
-  --line: #d7dce5;
-  --line-shadow: rgba(215, 220, 229, 0.22);
-  --border: #2c323d;
-  --border-strong: #4a5262;
-  --clip: #a3aab6;
-  --link: #e8ebf0;
-  --shadow: rgba(0, 0, 0, 0.45);
-  --danger: #fc8181;
-  --success: #f6ad55;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-  scroll-behavior: smooth;
-}
-
-body {
-  color: var(--foreground);
-  background-color: var(--background);
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 28px 28px;
-  font-family: var(--font-body), sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  transition:
-    background-color 0.35s ease,
-    color 0.35s ease;
+  --paper: #0e0e10;
+  --ink: #ededed;
+  --quiet: #9b9b9f;
+  --faint: #3c3c41;
+  --accent: #8ba3ff;
+  --error: #ffb27a;
 }
 
 * {
@@ -72,26 +22,37 @@ body {
   margin: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
+}
+
 a {
-  color: var(--link);
+  color: inherit;
   text-decoration: none;
-  transition: opacity 0.2s ease;
 }
 
-.site {
-  position: relative;
-  z-index: 1;
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2px;
 }
 
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+::selection {
+  color: var(--paper);
+  background: var(--accent);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -102,8 +63,6 @@ a {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

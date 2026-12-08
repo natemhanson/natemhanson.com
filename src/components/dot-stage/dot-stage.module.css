@@ -1,0 +1,34 @@
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  padding: clamp(24px, 5vh, 56px) 0;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+/* Keep in step with STACKED in index.tsx. */
+@media (max-width: 900px) {
+  .stage {
+    z-index: 1;
+    height: min(46svh, 92vw);
+    padding: 12px 0;
+    background: var(--paper);
+  }
+
+  /* The list fades out as it slides under the pinned picture. */
+  .stage::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 28px;
+    background: linear-gradient(var(--paper), transparent);
+    pointer-events: none;
+  }
+}

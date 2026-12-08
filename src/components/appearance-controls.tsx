@@ -28,30 +28,12 @@ function getServerTheme(): ThemeMode {
   return "light";
 }
 
-function MoonIcon() {
+/** A circle half in ink. It turns over when the page does. */
+function HalfIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2Z"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function SunIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.8" />
-      <path
-        d="M12 2.6v2.1M12 19.3v2.1M4.2 4.2l1.5 1.5M18.3 18.3l1.5 1.5M2.6 12h2.1M19.3 12h2.1M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-      />
+    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+      <circle cx="9" cy="9" r="7.25" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M9 1.75a7.25 7.25 0 0 1 0 14.5Z" fill="currentColor" />
     </svg>
   );
 }
@@ -68,17 +50,14 @@ export function AppearanceControls() {
   }
 
   return (
-    <div className={styles.controls}>
-      <button
-        type="button"
-        className={styles.trigger}
-        aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-        aria-pressed={isDark}
-        title={isDark ? "Light mode" : "Dark mode"}
-        onClick={toggleTheme}
-      >
-        {isDark ? <SunIcon /> : <MoonIcon />}
-      </button>
-    </div>
+    <button
+      type="button"
+      className={styles.trigger}
+      aria-label="Dark mode"
+      aria-pressed={isDark}
+      onClick={toggleTheme}
+    >
+      <HalfIcon />
+    </button>
   );
 }

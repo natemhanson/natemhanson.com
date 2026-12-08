@@ -29,9 +29,13 @@ NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY=
 
 That is enough for the form to work. No verified sending domain is required.
 
-## Recent posts from X
+## The dots
 
-The homepage pulls recent public posts from [@natemhanson](https://x.com/natemhanson) live on each visit, so deleted posts drop off right away. No X API key is required. If the feed is unavailable, the site still links out to the profile.
+The picture on the homepage is one field of dots that rearranges into a shape for each project. Shapes live in `src/components/dot-stage/shapes.ts`, and anything on the page with a `data-shape` attribute can call one up. The portrait comes from `public/nate.jpg`. After changing the photo, run:
+
+```bash
+node scripts/portrait-dots.mjs
+```
 
 ## Deployment
 

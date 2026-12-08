@@ -1,48 +1,21 @@
-.controls {
-  display: inline-flex;
-}
-
 .trigger {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  border: 2px solid var(--line);
-  border-radius: 10px;
-  background: var(--card);
-  box-shadow: 3px 3px 0 var(--line-shadow);
-  color: var(--foreground);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -12px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
   cursor: pointer;
-  transition:
-    transform 0.15s ease,
-    box-shadow 0.15s ease;
-}
-
-.trigger:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
-.trigger:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--line-shadow);
 }
 
 .trigger svg {
   display: block;
+  transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .trigger:hover {
-    transform: translate(-1px, -1px);
-    box-shadow: 4px 4px 0 var(--line-shadow);
-  }
-}
-
-@media (max-width: 640px) {
-  .trigger {
-    width: 44px;
-    height: 44px;
-  }
+.trigger[aria-pressed="true"] svg {
+  transform: rotate(180deg);
 }

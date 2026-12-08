@@ -55,13 +55,13 @@ export function ContactForm() {
         });
 
         const result = (await response.json()) as {
-          error?: string;
-          success?: string;
+          success?: boolean;
+          message?: string;
         };
 
-        if (!response.ok) {
+        if (!response.ok || !result.success) {
           setState({
-            error: result.error ?? "Something went wrong. Try X instead.",
+            error: result.message ?? "That didn’t send. Try again, or find me on X.",
             success: null,
           });
           return;
@@ -70,11 +70,11 @@ export function ContactForm() {
         form.reset();
         setState({
           error: null,
-          success: result.success ?? "Message sent.",
+          success: "Sent. Thanks for writing.",
         });
       } catch {
         setState({
-          error: "Network error. Try again, or use X instead.",
+          error: "That didn’t send. Check your connection and try again.",
           success: null,
         });
       }
@@ -83,31 +83,43 @@ export function ContactForm() {
 
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
-      <div className={styles.row}>
-        <label className={styles.field}>
-          <span>your name</span>
-          <input name="name" type="text" required />
-        </label>
-        <label className={styles.field}>
-          <span>your email</span>
-          <input name="email" type="email" required />
-        </label>
-      </div>
-
-      <label className={styles.field}>
-        <span>message</span>
-        <textarea name="message" rows={4} required />
-      </label>
+      <p className={styles.sentence}>
+        Hi Nate, I&rsquo;m{" "}
+        <input
+          name="name"
+          type="text"
+          aria-label="Your name"
+          placeholder="your name"
+          autoComplete="name"
+          required
+        />
+        . Write me back at{" "}
+        <input
+          name="email"
+          type="email"
+          aria-label="Your email"
+          placeholder="your email"
+          autoComplete="email"
+          required
+        />
+        .
+      </p>
+      <textarea
+        name="message"
+        aria-label="Your message"
+        placeholder="What&rsquo;s on your mind?"
+        rows={2}
+        required
+      />
 
       <input className={styles.botcheck} name="botcheck" type="checkbox" tabIndex={-1} autoComplete="off" />
 
-      <div className={styles.actions}>
-        <button type="submit" disabled={isPending}>
-          {isPending ? "Sending..." : "Send message"}
-        </button>
-        {state.error ? <p className={styles.error}>{state.error}</p> : null}
-        {state.success ? <p className={styles.success}>{state.success}</p> : null}
-      </div>
+      <button type="submit" disabled={isPending}>
+        {isPending ? "Sending" : "Send"}
+      </button>
+      <p className={styles.status} role="status">
+        {state.error ? <span className={styles.error}>{state.error}</span> : state.success}
+      </p>
     </form>
   );
 }

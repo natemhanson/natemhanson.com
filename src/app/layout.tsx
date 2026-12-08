@@ -1,29 +1,22 @@
 import type { Metadata } from "next";
-import { Caveat, Hanken_Grotesk } from "next/font/google";
+import { Mona_Sans } from "next/font/google";
 import Script from "next/script";
-import { AmbientPlay } from "@/components/ambient-play";
 import { X_HANDLE, X_PROFILE_URL } from "@/lib/x-posts";
 import "./globals.css";
 
-const hanken = Hanken_Grotesk({
+const mona = Mona_Sans({
   subsets: ["latin"],
   variable: "--font-body",
   display: "swap",
 });
 
-const caveat = Caveat({
-  subsets: ["latin"],
-  variable: "--font-hand",
-  display: "swap",
-});
-
 const DESCRIPTION =
-  "Dad and builder. Right now I’m building Arbor, helping build Buffer, and hosting Faith Lab.";
+  "I’m a product designer, engineer, and founder. I design software, write the code, and build companies around it.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://natemhanson.com"),
   title: {
-    default: "Nate Hanson",
+    default: "Nate Hanson: product designer, engineer, founder",
     template: "%s · Nate Hanson",
   },
   description: DESCRIPTION,
@@ -74,7 +67,7 @@ const personSchema = {
   url: "https://natemhanson.com",
   image: "https://natemhanson.com/nate.jpg",
   description: DESCRIPTION,
-  jobTitle: "Co-founder",
+  jobTitle: ["Product designer", "Software engineer", "Founder"],
   worksFor: {
     "@type": "Organization",
     name: "Arbor",
@@ -99,7 +92,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${hanken.variable} ${caveat.variable}`}>
+      <body className={mona.variable}>
         <Script
           id="appearance-boot"
           strategy="beforeInteractive"
@@ -109,8 +102,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
-        <AmbientPlay />
-        <div className="site">{children}</div>
+        {children}
       </body>
     </html>
   );
