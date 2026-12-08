@@ -3,6 +3,7 @@
   --ink: #141414;
   --quiet: #6a6a6a;
   --faint: #c9c9c9;
+  --field: #8c8c8c;
   --accent: #2b4dff;
   --error: #a33b00;
 }
@@ -12,6 +13,7 @@ html[data-theme="dark"] {
   --ink: #ededed;
   --quiet: #9b9b9f;
   --faint: #3c3c41;
+  --field: #6c6c72;
   --accent: #8ba3ff;
   --error: #ffb27a;
 }

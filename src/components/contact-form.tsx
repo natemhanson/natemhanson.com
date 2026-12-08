@@ -83,34 +83,18 @@ export function ContactForm() {
 
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
-      <p className={styles.sentence}>
-        Hi Nate, I&rsquo;m{" "}
-        <input
-          name="name"
-          type="text"
-          aria-label="Your name"
-          placeholder="your name"
-          autoComplete="name"
-          required
-        />
-        . Write me back at{" "}
-        <input
-          name="email"
-          type="email"
-          aria-label="Your email"
-          placeholder="your email"
-          autoComplete="email"
-          required
-        />
-        .
-      </p>
-      <textarea
-        name="message"
-        aria-label="Your message"
-        placeholder="What&rsquo;s on your mind?"
-        rows={2}
-        required
-      />
+      <label className={styles.field}>
+        <span>Name</span>
+        <input name="name" type="text" autoComplete="name" required />
+      </label>
+      <label className={styles.field}>
+        <span>Email</span>
+        <input name="email" type="email" autoComplete="email" required />
+      </label>
+      <label className={styles.field}>
+        <span>Message</span>
+        <textarea name="message" rows={3} required />
+      </label>
 
       <input className={styles.botcheck} name="botcheck" type="checkbox" tabIndex={-1} autoComplete="off" />
 
