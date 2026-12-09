@@ -25,7 +25,7 @@ function getThemeSnapshot(): ThemeMode {
 }
 
 function getServerTheme(): ThemeMode {
-  return "light";
+  return "dark";
 }
 
 /** A circle half in ink. It turns over when the page does. */

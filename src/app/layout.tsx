@@ -80,7 +80,7 @@ const appearanceBootScript = `
 (() => {
   try {
     document.documentElement.dataset.theme =
-      localStorage.getItem("nate-theme") === "dark" ? "dark" : "light";
+      localStorage.getItem("nate-theme") === "light" ? "light" : "dark";
   } catch (_) {}
 })();
 `;
@@ -91,7 +91,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
       <body className={mona.variable}>
         <Script
           id="appearance-boot"

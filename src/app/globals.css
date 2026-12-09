@@ -1,14 +1,6 @@
+/* Dark is the default. The toggle switches to light and remembers it. */
 :root {
-  --paper: #fafafa;
-  --ink: #141414;
-  --quiet: #6a6a6a;
-  --faint: #c9c9c9;
-  --field: #8c8c8c;
-  --accent: #2b4dff;
-  --error: #a33b00;
-}
-
-html[data-theme="dark"] {
+  color-scheme: dark;
   --paper: #0e0e10;
   --ink: #ededed;
   --quiet: #9b9b9f;
@@ -16,6 +8,17 @@ html[data-theme="dark"] {
   --field: #6c6c72;
   --accent: #8ba3ff;
   --error: #ffb27a;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --paper: #fafafa;
+  --ink: #141414;
+  --quiet: #6a6a6a;
+  --faint: #c9c9c9;
+  --field: #8c8c8c;
+  --accent: #2b4dff;
+  --error: #a33b00;
 }
 
 * {
